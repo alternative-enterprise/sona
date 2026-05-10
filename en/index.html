@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sona - Support</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, #e8eaf6 0%, #e3f2fd 50%, #f3e5f5 100%);
+      color: #424242;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #3949ab;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 14px;
+      color: #888;
+    }
+    .lang-switch {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+    .lang-switch a {
+      color: #3949ab;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .lang-switch a:hover { text-decoration: underline; }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .card h2 {
+      font-size: 18px;
+      color: #3949ab;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e8eaf6;
+    }
+    .card p { margin-bottom: 12px; font-size: 14px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ol, .card ul {
+      padding-left: 24px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .card li { margin-bottom: 4px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-q {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 4px;
+    }
+    .faq-q::before {
+      content: "Q. ";
+      color: #3949ab;
+    }
+    .faq-a { padding-left: 24px; font-size: 14px; }
+    .faq-a::before {
+      content: "A. ";
+      color: #5c6bc0;
+      font-weight: bold;
+      margin-left: -24px;
+    }
+    .contact-email {
+      display: inline-block;
+      background: #e8eaf6;
+      color: #3949ab;
+      padding: 8px 20px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .contact-email:hover {
+      background: #c5cae9;
+    }
+    .links {
+      text-align: center;
+      margin-top: 16px;
+    }
+    .links a {
+      color: #3949ab;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 14px;
+    }
+    .links a:hover { text-decoration: underline; }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+      color: #999;
+    }
+    code {
+      background: #eef0fa;
+      color: #3949ab;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switch">
+      <a href="../">日本語</a>
+    </div>
+
+    <div class="header">
+      <h1>Sona</h1>
+      <p>A menu-bar voice-to-text utility for macOS</p>
+    </div>
+
+    <div class="card">
+      <h2>About the App</h2>
+      <p>
+        Sona is a menu-bar resident voice input tool for macOS. It chains
+        local Whisper transcription with optional post-processing through any
+        OpenAI-compatible API, then auto-pastes the result into the focused
+        application — all from a single hotkey press.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Quick Start</h2>
+      <ol>
+        <li>Click the menu-bar microphone icon → "Settings" (⌘,)</li>
+        <li>Optionally enter API Key / Base URL / Model (leave blank to skip LLM post-processing)</li>
+        <li>Anywhere, press <code>Ctrl+F</code> to start recording, press again to stop → transcribe → auto-paste</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>FAQ</h2>
+
+      <div class="faq-item">
+        <p class="faq-q">Recording does not start</p>
+        <p class="faq-a">
+          Check whether the menu-bar status reads "Microphone permission required."
+          Open System Settings → Privacy &amp; Security → Microphone, and enable Sona.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Transcription appears, but nothing gets pasted</p>
+        <p class="faq-a">
+          Accessibility permission is likely missing. Open System Settings →
+          Privacy &amp; Security → Accessibility, and enable Sona.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">How do I change the hotkey?</p>
+        <p class="faq-a">
+          Use the "Hotkeys" section in Settings to reassign both the recording
+          toggle and the profile-switch shortcut. Modifier-only shortcuts are
+          not allowed; pair with a character key (e.g. <code>Ctrl+F</code>,
+          <code>Shift+Ctrl+Space</code>).
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">What is a profile?</p>
+        <p class="faq-a">
+          A profile stores a system prompt for LLM post-processing
+          (e.g. "Plain", "Cleanup", "Summary", "Email"). Choose "Plain" to
+          skip LLM processing entirely. You can add, edit, and delete custom
+          profiles.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Does LLM post-processing cost money?</p>
+        <p class="faq-a">
+          Sona itself does not charge for LLM use; calls go to whichever provider
+          you configure (OpenAI, Groq, Anthropic, Ollama, etc.). Pricing follows
+          that provider's terms. Pointing Base URL at a local LLM (e.g. Ollama)
+          incurs no external billing.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Does Sona work offline?</p>
+        <p class="faq-a">
+          Transcription (Whisper) runs fully locally. LLM post-processing is
+          online when Base URL is a remote API and offline when pointed at a
+          local LLM.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Can I change the Whisper model?</p>
+        <p class="faq-a">
+          From Settings → Transcription Model, choose tiny / base / small /
+          medium / large-v3. The new model loads on the next recording (with
+          a one-time download on first use).
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">How do I restore Sona Pro on another Mac?</p>
+        <p class="faq-a">
+          On a Mac signed in with the same Apple ID, choose "Buy Sona Pro…" →
+          "Restore Purchases."
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">How do I uninstall completely?</p>
+        <p class="faq-a">
+          Move the app to Trash. To remove residual data, also delete the
+          following:
+        </p>
+        <ul>
+          <li>Preferences: <code>~/Library/Preferences/jp.ne.alternative.sona.plist</code></li>
+          <li>Sandbox data: <code>~/Library/Containers/jp.ne.alternative.sona/</code></li>
+          <li>Keychain: open Keychain Access and search for <code>jp.ne.alternative.sona</code></li>
+          <li>Whisper model cache: <code>~/Library/Application Support/argmaxinc/WhisperKit/</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Requirements</h2>
+      <ul>
+        <li>macOS 14.0 or later</li>
+        <li>Apple Silicon recommended (Intel Macs work, but transcription is significantly slower)</li>
+        <li>Microphone and Accessibility permissions are required at first launch</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Contact</h2>
+      <p>
+        For questions, feedback, or bug reports, please email us. Business
+        hours: weekdays 10:00–18:00 JST.
+      </p>
+      <p>
+        When reporting a bug, please include (1) macOS version, (2) Sona
+        version (visible from the menu-bar icon), and (3) reproduction steps.
+      </p>
+      <p style="text-align: center; margin-top: 12px;">
+        <a class="contact-email" href="mailto:support@alternative.ne.jp">
+          support@alternative.ne.jp
+        </a>
+      </p>
+    </div>
+
+    <div class="links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 ALTERNATIVE ENTERPRISE. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

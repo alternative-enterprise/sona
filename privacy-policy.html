@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sona - プライバシーポリシー</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
+        'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+      background: linear-gradient(135deg, #e8eaf6 0%, #e3f2fd 50%, #f3e5f5 100%);
+      color: #424242;
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .header h1 {
+      font-size: 24px;
+      color: #3949ab;
+      margin-bottom: 8px;
+    }
+    .lang-switch {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+    .lang-switch a {
+      color: #3949ab;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .lang-switch a:hover { text-decoration: underline; }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .card h2 {
+      font-size: 16px;
+      color: #3949ab;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e8eaf6;
+    }
+    .card p { margin-bottom: 12px; font-size: 14px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul {
+      padding-left: 24px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .card ul:last-child { margin-bottom: 0; }
+    .card li { margin-bottom: 4px; }
+    .card a { color: #3949ab; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e8eaf6;
+      vertical-align: top;
+    }
+    th {
+      background: #eef0fa;
+      color: #3949ab;
+      font-weight: bold;
+    }
+    .links {
+      text-align: center;
+      margin-top: 16px;
+    }
+    .links a {
+      color: #3949ab;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 14px;
+    }
+    .links a:hover { text-decoration: underline; }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+      color: #999;
+    }
+    code {
+      background: #eef0fa;
+      color: #3949ab;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switch">
+      <a href="en/privacy-policy.html">English</a>
+    </div>
+
+    <div class="header">
+      <h1>Sona プライバシーポリシー</h1>
+    </div>
+
+    <div class="card">
+      <h2>はじめに</h2>
+      <p>
+        本プライバシーポリシーは、Sona（以下「本アプリ」）における
+        ユーザーの個人情報の取り扱いについて説明します。
+        発行者は株式会社オルタナティブエンタープライズ（以下「当社」）です。
+        本アプリをご利用いただくことで、本ポリシーに同意いただいたものとみなします。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>1. 当社が収集しない情報</h2>
+      <p>
+        本アプリは、当社のサーバーに対して個人情報・利用状況・解析データを一切送信しません。
+        アカウント登録もなく、ユーザー識別子やデバイス識別子も収集しません。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. 端末上で扱う情報</h2>
+      <p>
+        本アプリは、以下の情報を <strong>ユーザーの端末上にのみ</strong> 保持します。
+        当社サーバーへのアップロードはありません。
+      </p>
+      <table>
+        <thead>
+          <tr><th>情報</th><th>保存場所</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>マイクから取得した音声</td><td>端末内の一時ファイル（書き起こし完了後または次回録音時に上書き）</td><td>Whisper モデルへの入力</td></tr>
+          <tr><td>書き起こしテキスト</td><td>一時的にメモリ上のみ。クリップボードへ貼り付け後は破棄</td><td>前面アプリへの貼り付け</td></tr>
+          <tr><td>設定（プロファイル / Base URL / モデル名）</td><td>macOS UserDefaults</td><td>アプリ設定の永続化</td></tr>
+          <tr><td>LLM 用 API キー</td><td>macOS Keychain（サービス名 <code>jp.ne.alternative.sona</code>）</td><td>LLM 後処理のリクエストヘッダ</td></tr>
+          <tr><td>購入・購読の状態</td><td>Apple StoreKit が管理（当社は読み取りのみ）</td><td>Pro 機能の有効化判定</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. 第三者への通信</h2>
+      <p>
+        本アプリは、以下のサービスに対して
+        <strong>ユーザー設定に基づき</strong>通信を行うことがあります。
+      </p>
+
+      <h3 style="font-size:14px; color:#3949ab; margin-top:8px;">3.1 Whisper（音声→テキスト変換）</h3>
+      <ul>
+        <li>既定では、Whisper モデルは初回起動時に Hugging Face のモデルレジストリから端末にダウンロードされ、以降の書き起こしは <strong>完全に端末内</strong> で実行されます（オフライン動作）。</li>
+        <li>当社は音声・書き起こしテキストを受け取りません。</li>
+      </ul>
+
+      <h3 style="font-size:14px; color:#3949ab; margin-top:8px;">3.2 OpenAI 互換 API（LLM 後処理、任意機能）</h3>
+      <p>
+        ユーザーが設定画面で API キーと Base URL を入力した場合に限り、
+        書き起こしテキストを指定の LLM エンドポイントへ HTTPS で送信します。
+      </p>
+      <ul>
+        <li>送信先はユーザーが指定した URL のみ（OpenAI、Groq、Anthropic、自前 Ollama など、ユーザーが選択）。</li>
+        <li>送信される内容は (a) 選択中プロファイルの system prompt、(b) 書き起こしテキスト、のみ。</li>
+        <li>API キーが空、または選択中プロファイルが「そのまま」（system prompt が空）の場合、本アプリは外部送信を行いません。</li>
+        <li>LLM プロバイダー側の利用規約・プライバシーポリシーが別途適用されます。当社は当該プロバイダーの取扱いについて責任を負いません。</li>
+      </ul>
+
+      <h3 style="font-size:14px; color:#3949ab; margin-top:8px;">3.3 Apple StoreKit（Pro 購入機能）</h3>
+      <p>
+        Pro 購入・復元時、Apple 提供の StoreKit 2 を介して App Store と通信します。
+        当社は Apple から購入結果（成功 / 失敗、商品 ID）の通知のみを受け、
+        課金情報そのものは取得しません。Apple のプライバシーポリシーが適用されます。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>4. アクセス権限</h2>
+      <table>
+        <thead>
+          <tr><th>権限</th><th>用途</th><th>ユーザーによる取消</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>マイク</td><td>録音</td><td>システム設定 → プライバシーとセキュリティ → マイク</td></tr>
+          <tr><td>アクセシビリティ</td><td>⌘V キー送信による前面アプリへの貼り付け</td><td>システム設定 → プライバシーとセキュリティ → アクセシビリティ</td></tr>
+        </tbody>
+      </table>
+      <p>
+        権限の取消後も本アプリは起動・動作しますが、
+        当該権限を必要とする機能は無効化されます。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>5. 子どものプライバシー</h2>
+      <p>
+        本アプリは 13 歳未満の子どもを対象としません。
+        子ども向けの個別の機能や広告も含みません。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>6. データの削除</h2>
+      <p>
+        本アプリのデータはすべてユーザー端末内にのみ存在します。
+        アンインストール、または
+        <code>~/Library/Containers/jp.ne.alternative.sona/</code> および対応する
+        Keychain 項目の削除により、関連データはすべて消去されます。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>7. 法令遵守と国際移転</h2>
+      <p>
+        本アプリは当社が日本国内で運用しています。LLM 後処理を有効化した場合、
+        ユーザーが指定したプロバイダー所在地（多くの場合、米国等の海外）へ
+        データが送信されることがあります。送信内容は前述のとおり書き起こしテキストと
+        system prompt に限られます。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>8. ポリシーの改定</h2>
+      <p>
+        本ポリシーが変更される場合、本ページの最終更新日を更新します。
+        重要な変更があるときは、本アプリ内の通知またはサポートページで告知します。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>9. お問い合わせ</h2>
+      <p>
+        本ポリシーに関するご質問やご不明な点がございましたら、下記までご連絡ください。
+      </p>
+      <p>
+        メール: <a href="mailto:support@alternative.ne.jp">support@alternative.ne.jp</a><br>
+        会社情報: <a href="https://alternative.ne.jp/">https://alternative.ne.jp/</a>
+      </p>
+    </div>
+
+    <div class="card" style="text-align: center; font-size: 13px; color: #888;">
+      <p>施行日: 2026年5月10日</p>
+      <p>最終更新日: 2026年5月10日</p>
+    </div>
+
+    <div class="links">
+      <a href="index.html">サポートページに戻る</a>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 ALTERNATIVE ENTERPRISE. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

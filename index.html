@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sona - サポート</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
+        'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+      background: linear-gradient(135deg, #e8eaf6 0%, #e3f2fd 50%, #f3e5f5 100%);
+      color: #424242;
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #3949ab;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 14px;
+      color: #888;
+    }
+    .lang-switch {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+    .lang-switch a {
+      color: #3949ab;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .lang-switch a:hover { text-decoration: underline; }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .card h2 {
+      font-size: 18px;
+      color: #3949ab;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e8eaf6;
+    }
+    .card p { margin-bottom: 12px; font-size: 14px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ol, .card ul {
+      padding-left: 24px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .card li { margin-bottom: 4px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-q {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 4px;
+    }
+    .faq-q::before {
+      content: "Q. ";
+      color: #3949ab;
+    }
+    .faq-a { padding-left: 24px; font-size: 14px; }
+    .faq-a::before {
+      content: "A. ";
+      color: #5c6bc0;
+      font-weight: bold;
+      margin-left: -24px;
+    }
+    .contact-email {
+      display: inline-block;
+      background: #e8eaf6;
+      color: #3949ab;
+      padding: 8px 20px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .contact-email:hover {
+      background: #c5cae9;
+    }
+    .links {
+      text-align: center;
+      margin-top: 16px;
+    }
+    .links a {
+      color: #3949ab;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 14px;
+    }
+    .links a:hover { text-decoration: underline; }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+      color: #999;
+    }
+    code {
+      background: #eef0fa;
+      color: #3949ab;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switch">
+      <a href="en/">English</a>
+    </div>
+
+    <div class="header">
+      <h1>Sona</h1>
+      <p>macOS 向け常駐音声入力ユーティリティ</p>
+    </div>
+
+    <div class="card">
+      <h2>アプリについて</h2>
+      <p>
+        Sona は、メニューバーに常駐する macOS 向けの音声入力ツールです。
+        Whisper による完全ローカル書き起こしと、任意の OpenAI 互換 API による
+        後処理をワンキーで連結します。書き起こされたテキストは
+        フォーカスされたアプリへ自動で貼り付けられます。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>クイックスタート</h2>
+      <ol>
+        <li>メニューバーのマイクアイコン → 「設定…」（⌘,）</li>
+        <li>必要に応じて API キー / Base URL / モデル名を入力（不要なら空欄でも可）</li>
+        <li>任意の場所で <code>Ctrl+F</code> を押して録音開始、もう一度押すと停止 → 書き起こし → 自動貼り付け</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>よくある質問</h2>
+
+      <div class="faq-item">
+        <p class="faq-q">録音が始まりません</p>
+        <p class="faq-a">
+          メニューバーの「状態」が「マイク権限が必要です」となっていないか確認してください。
+          システム設定 → プライバシーとセキュリティ → マイク → Sona を有効にしてください。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">書き起こしは出るのに貼り付けされません</p>
+        <p class="faq-a">
+          アクセシビリティ権限が付与されていない可能性があります。
+          システム設定 → プライバシーとセキュリティ → アクセシビリティ → Sona を有効にしてください。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">ホットキーを変更したい</p>
+        <p class="faq-a">
+          設定画面の「ホットキー」セクションから、録音トグル / プロファイル切替の双方を再割当できます。
+          修飾キーだけでは登録できないため、必ず文字キーと組み合わせてください
+          （例: <code>Ctrl+F</code>、<code>Shift+Ctrl+Space</code>）。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">プロファイルとは何ですか</p>
+        <p class="faq-a">
+          「そのまま / 整形 / 要約 / メール」など、書き起こし結果に対する LLM 後処理の指示
+          （system prompt）を保存する単位です。「そのまま」を選ぶと LLM 後処理はスキップされ、
+          書き起こしがそのまま貼り付けられます。カスタムプロファイルの追加・編集・削除も可能です。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">LLM 後処理に料金はかかりますか</p>
+        <p class="faq-a">
+          Sona 自体の LLM 通信は、ユーザーが入力した API キーと Base URL のプロバイダー
+          （OpenAI、Groq、Anthropic、Ollama など）に対して行われます。料金はそのプロバイダーの
+          規約に従います。ローカル LLM（Ollama 等）を Base URL に指定すれば外部課金は発生しません。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">オフラインで動きますか</p>
+        <p class="faq-a">
+          書き起こし（Whisper）は完全にローカルで動作します。
+          LLM 後処理は、Base URL が外部 API の場合はオンライン、ローカル LLM の場合は
+          オフラインで動作します。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Whisper のモデルを変更できますか</p>
+        <p class="faq-a">
+          設定画面の「文字起こしモデル」セクションから tiny / base / small / medium / large-v3 を
+          選択できます。モデル変更後は次回録音時に自動再読み込みされます（初回はダウンロードあり）。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">別 Mac で Sona Pro を復元できますか</p>
+        <p class="faq-a">
+          同じ Apple ID でサインインした Mac で「Sona Pro を購入…」→「購入を復元」を押してください。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">アンインストール方法</p>
+        <p class="faq-a">
+          アプリを Trash へ移動してください。完全に削除する場合は以下も削除できます。
+        </p>
+        <ul>
+          <li>設定: <code>~/Library/Preferences/jp.ne.alternative.sona.plist</code></li>
+          <li>サンドボックスデータ: <code>~/Library/Containers/jp.ne.alternative.sona/</code></li>
+          <li>Keychain 項目: 「キーチェーンアクセス.app」で <code>jp.ne.alternative.sona</code> を検索して削除</li>
+          <li>Whisper モデルキャッシュ: <code>~/Library/Application Support/argmaxinc/WhisperKit/</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>動作環境</h2>
+      <ul>
+        <li>macOS 14.0 以降</li>
+        <li>Apple Silicon 推奨（Intel Mac でも動作しますが、書き起こしが大幅に遅くなります）</li>
+        <li>初回起動時にマイクおよびアクセシビリティ権限の付与が必要</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>お問い合わせ</h2>
+      <p>
+        ご質問・ご要望・不具合のご報告がございましたら、
+        下記メールアドレスまでお気軽にご連絡ください。
+        営業時間は平日 10:00〜18:00（日本時間）です。
+      </p>
+      <p>
+        ご連絡の際は、(1) macOS バージョン、(2) Sona バージョン
+        （メニューバーアイコンから確認）、(3) 再現手順 を併記いただけるとスムーズです。
+      </p>
+      <p style="text-align: center; margin-top: 12px;">
+        <a class="contact-email" href="mailto:support@alternative.ne.jp">
+          support@alternative.ne.jp
+        </a>
+      </p>
+    </div>
+
+    <div class="links">
+      <a href="privacy-policy.html">プライバシーポリシー</a>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 ALTERNATIVE ENTERPRISE. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>
